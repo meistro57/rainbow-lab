@@ -115,6 +115,7 @@ def main():
 <header>
   <h1>🌈 Rainbow Lab — render gallery</h1>
   <p>{total} rendered frames across the chirality/treofoil experiment arms.</p>
+  <p><a href="./lens.html" style="color:#ffce6b;text-decoration:none;border:1px solid #ffce6b55;border-radius:7px;padding:7px 12px;display:inline-block;margin-top:10px">🔭 Open the Lens — interactive viewer</a></p>
 </header>
 <main>
 {chr(10).join(sections)}

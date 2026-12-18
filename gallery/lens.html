@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainbow Lab · Lens</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0a14;--panel:#17142a;--line:#3a3357;--wax:#efe7ff;--muted:#b6aee0;--violet:#b9a0f5;--honey:#f2a93b;--cyan:#5fd7f5;--rose:#ff7dae}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% -10%,#231a3e,transparent 50%),var(--bg);color:var(--wax);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+main{max-width:1440px;margin:auto;padding:clamp(12px,2.5vw,32px)}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(24px,4vw,42px)/1.05 Georgia,serif;letter-spacing:-.04em}
+.brand{color:var(--honey);font-size:11px;text-transform:uppercase;letter-spacing:.24em;margin-bottom:8px}
+header p{color:var(--muted);font-size:13px;margin-top:6px}
+button,select{font:inherit;font-size:13px;color:var(--wax);background:#1a1530;border:1px solid #5a4f8a;border-radius:8px;padding:9px 13px;min-height:40px;cursor:pointer}
+button:hover,select:hover{border-color:var(--violet);background:#241d43}
+button.primary{background:linear-gradient(#c9a0f5,#7d5cd8);color:#150d28;border-color:#a688ef;font-weight:650}
+button[aria-pressed=true]{border-color:var(--honey);background:#3a2b15;color:#ffdfa5}
+.i{font:500 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+/* stage */
+.stagewrap{min-width:0}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#080710;border:1px solid #4a4068;border-radius:16px;box-shadow:0 20px 70px #000b;cursor:pointer}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#frame{z-index:0;object-fit:contain;transition:none}
+#overlay{z-index:1;pointer-events:none}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,#0000 40%,#0008 100%)}
+.caption{position:absolute;left:16px;bottom:14px;z-index:3;pointer-events:none}
+.caption .arm{font:600 15px Georgia,serif}
+.caption .meta{font:11px ui-monospace,monospace;color:var(--muted);letter-spacing:.08em;margin-top:3px}
+.tag{position:absolute;top:13px;left:15px;z-index:3;color:#e5d9c8;background:#0a0714bb;border:1px solid #ffce8622;border-radius:7px;padding:6px 9px;font:10px ui-monospace,monospace;letter-spacing:.1em;pointer-events:none}
+.hint{position:absolute;top:13px;right:15px;z-index:3;color:#cbbdf0;font:11px ui-monospace,monospace;opacity:.8;pointer-events:none}
+/* controls bar */
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bar .spacer{flex:1}
+.bar output{font-variant-numeric:tabular-nums;color:var(--wax);font-size:12px;min-width:60px;text-align:right}
+.bar input[type=range]{flex:1;min-width:120px;accent-color:var(--honey)}
+.scrub{display:flex;align-items:center;gap:10px;margin-top:4px;width:100%}
+.scrub input{width:100%;accent-color:var(--violet)}
+/* compare strip */
+.compare{display:flex;gap:10px;margin-top:14px}
+.compare .half{flex:1;border:1px solid #4a4068;border-radius:10px;overflow:hidden;background:#0a0816}
+.compare .half img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}
+.compare .half .cap{font:10px ui-monospace,monospace;color:var(--muted);padding:6px 9px;letter-spacing:.06em}
+/* arm browser */
+.arms{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;margin-top:14px}
+.arm-btn{min-height:54px;display:grid;align-content:center;gap:3px;text-align:left;padding:9px;white-space:normal;font-size:12px}
+.arm-btn .n{font:9px ui-monospace,monospace;color:var(--muted)}
+/* panel */
+.panel{background:linear-gradient(155deg,#1d1834,#12101f);border:1px solid var(--line);border-radius:15px;padding:17px;align-self:start}
+.panel h2{font:600 20px Georgia,serif;margin-bottom:12px}
+.panel section+section{border-top:1px solid #ffffff14;margin-top:15px;padding-top:15px}
+.panel label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+.panel select{width:100%}
+.panel p.desc{font-size:12px;line-height:1.5;color:var(--muted);margin-top:9px}
+.small{font-size:12px;color:var(--muted);line-height:1.4}
+.checkrow{display:flex;align-items:center;gap:9px;margin-top:10px}
+.checkrow input{accent-color:var(--honey);width:17px;height:17px}
+.foot{color:#7d74a6;font-size:12px;margin-top:17px;text-align:center}
+kbd{background:#ffffff14;border:1px solid #ffffff22;border-radius:4px;padding:0 5px;font:11px ui-monospace,monospace}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="brand">Rainbow Lab · chirality experiment</div>
+    <h1>The Lens</h1>
+    <p>Walk the trefoil arms. Compare a frame against its mirror. Watch the achiral net vanish.</p>
+  </div>
+  <button id="full">⛶ Fullscreen</button>
+</header>
+
+<div class="layout">
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <canvas id="frame"></canvas>
+      <canvas id="overlay"></canvas>
+      <div class="vignette"></div>
+      <div class="tag" id="tag">—</div>
+      <div class="hint" id="hint">click a frame · ←/→ to step · M to mirror</div>
+      <div class="caption"><div class="arm" id="capArm">—</div><div class="meta" id="capMeta">—</div></div>
+    </div>
+
+    <div class="bar">
+      <button id="prev">←</button>
+      <button id="next">→</button>
+      <span class="spacer"></span>
+      <button id="mirror" aria-pressed="false">◫ Mirror</button>
+      <button id="autoplay" aria-pressed="false">▶ Autoplay</button>
+    </div>
+    <div class="scrub">
+      <span class="i">frame</span>
+      <input id="scrub" type="range" min="0" max="0" value="0">
+      <output id="scrubOut">0 / 0</output>
+    </div>
+
+    <div class="arms" id="arms"></div>
+
+    <div class="compare" id="compareWrap" style="display:none">
+      <div class="half"><img id="cmpA" alt="reference"><div class="cap">reference (neither)</div></div>
+      <div class="half"><img id="cmpB" alt="mirror"><div class="cap">mirror</div></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <section>
+      <h2>Arm</h2>
+      <label for="armSel">Experiment arm</label>
+      <select id="armSel"></select>
+      <p class="desc" id="armDesc">—</p>
+    </section>
+    <section>
+      <h2>Reading the statistic</h2>
+      <p class="small">Each pixel carries <b>sign(Δ·∇)</b> — whether the mirror-flip moves luminance along the gradient. A handed signal would push this consistently one-signed across the aperture. Here it lands 50/50: a net mean near zero, driven only by a one-sided magnitude skew. That's a contrast effect, not handedness.</p>
+    </section>
+    <section>
+      <h2>The verdict</h2>
+      <p class="small">Rig clean · statistic alive · null behaves · <b>no handed signal at this passband</b>. The −272 aperture residual is real and reproducible, but achiral — shuffled-gradient control collapses it to |tens| and sign-unstable.</p>
+    </section>
+    <section>
+      <h2>Motion</h2>
+      <label for="pan">Drift speed <output id="panOut">1.0×</output></label>
+      <input id="pan" type="range" min="0" max="3" step=".1" value="1">
+      <div class="checkrow"><input id="kenburns" type="checkbox" checked><label for="kenburns">Ken Burns drift</label></div>
+    </section>
+  </aside>
+</div>
+<p class="foot">All frames rendered in Blender 5.2.1 · seed <span style="color:var(--violet)">20261218</span> · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>M</kbd> mirror · <kbd>Space</kbd> autoplay</p>
+</main>
+
+<script>
+(() => {
+'use strict';
+// ---- Render registry ----
+// Every frame lives under experiment/<sub>/<name>.png (or render/<name>.png).
+// This manifest lists arms as {sub, arm, ref?, desc}.
+const ARM_DEFS = [
+  {sub:'chiral_trefoil_signflip', arm:'neither',    ref:'neither', desc:'(F,F) reference — trefoil and aperture both unflipped. The baseline every flip is measured against.'},
+  {sub:'chiral_trefoil_signflip', arm:'ap_mir',     ref:'neither', desc:'Aperture-mirrored arm. The flip that produced the −272 residual: aperture mirrored, trefoil fixed. The arm everyone chased.'},
+  {sub:'chiral_trefoil_signflip', arm:'both_mir',   ref:'neither', desc:'Joint flip — trefoil AND aperture both mirrored. The joint-flip null (+7.55, CI[−126.9,+142.0], p=0.62): the joint flip produces no net change.'},
+  {sub:'chiral_trefoil_signflip', arm:'obj_mir',    ref:'neither', desc:'Object-mirrored arm — trefoil flipped, aperture fixed.'},
+  {sub:'chiral_trefoil_signflip', arm:'planar',     ref:'planar',   desc:'Planar achiral null — planar vs planar, zero-by-construction (nan everywhere). The noise reference.'},
+  {sub:'chiral_trefoil_signflip', arm:'planar_rot', ref:'planar',   desc:'Planar-geometry arm — planar vs rotated-planar. A real geometry check, not a null.'},
+  {sub:'chiral_trefoil',          arm:'neither',    ref:'neither', desc:'v2.7 trefoil rig reference.'},
+  {sub:'chiral_trefoil',          arm:'both',       ref:'neither', desc:'v2.7 joint flip (trefoil + aperture).'},
+  {sub:'chiral_trefoil',          arm:'ap_mir',     ref:'neither', desc:'v2.7 aperture-mirrored.'},
+  {sub:'chiral_trefoil',          arm:'obj_mir',    ref:'neither', desc:'v2.7 object-mirrored.'},
+  {sub:'chiral_source_geometry',  arm:'gt',         ref:'gt',       desc:'Ground-truth source geometry.'},
+  {sub:'chiral_source_geometry',  arm:'mirror',     ref:'gt',       desc:'Mirrored source geometry.'},
+  {sub:'chiral_source_geometry',  arm:'ctl',        ref:'gt',       desc:'Control source geometry.'},
+  {sub:'render',                  arm:'frame',      ref:'frame',    desc:'Animation frames — the rotating trefoil in motion.'},
+  {sub:'render',                  arm:'probe_emit', ref:'probe_emit', desc:'Probe emission test.'},
+];
+
+// Build the actual frame list by discovering files served relative to gallery/.
+// gallery/ sits at repo root; experiment/ and render/ are siblings of gallery/.
+const GAL_ROOT = new URL('.', location.href); // directory of this html
+const REPO_ROOT = new URL('../', GAL_ROOT);   // gallery/.. = repo root
+function pngsFor(sub, arm){
+  const out = [];
+  // render/ animation uses frame_NN.png (no _f); everything else uses {arm}_fNN.png
+  const isAnim = sub === 'render' && arm === 'frame';
+  if (sub === 'render' && arm === 'probe_emit'){
+    return [{name:'probe_emit.png', url:new URL('../render/probe_emit.png', GAL_ROOT).href, frame:0}];
+  }
+  const count = 8;
+  for (let f = 0; f < count; f++){
+    const name = isAnim
+      ? `frame_${String(f).padStart(2,'0')}.png`
+      : `${arm}_f${String(f).padStart(2,'0')}.png`;
+    out.push({name, url: new URL(`../${sub}/${name}`, GAL_ROOT).href, frame:f});
+  }
+  return out;
+}
+// For arms whose filenames are just gt_f00.png etc (chiral_source_geometry) the
+// arm key IS the prefix; fine. For signflip the arm prefix is 'ap','ap_mir','both',
+// 'both_mir','obj','obj_mir','neither','planar'. Good.
+
+// Filter to arms that actually exist. We can't detect 404 cheaply in a static
+// page, so we include all and mark frames lazily on error.
+const arms = [];
+for (const d of ARM_DEFS){
+  const frames = pngsFor(d.sub, d.arm);
+  arms.push({...d, frames});
+}
+
+// ---- State ----
+let curArm = 0, curFrame = 0, mirrored = false, playing = false, playTimer = null;
+let panAmt = 1, kenburns = true;
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), cv = $('frame'), ctx = cv.getContext('2d');
+const ov = $('overlay'), oc = ov.getContext('2d');
+
+function current(){ return arms[curArm]; }
+function currentFrame(){ return current().frames[curFrame]; }
+
+// ---- resize canvas to stage ----
+function resize(){
+  const r = stage.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = ov.width = Math.round(r.width * dpr);
+  cv.height = ov.height = Math.round(r.height * dpr);
+  draw();
+}
+function draw(){
+  const a = current();
+  const f = currentFrame();
+  const img = f.img;
+  if (!img || !img.ok) return;
+  const cw = cv.width, ch = cv.height;
+  ctx.clearRect(0,0,cw,ch);
+  // contain
+  const s = Math.min(cw / img.nw, ch / img.nh);
+  const dw = img.nw * s, dh = img.nh * s;
+  let dx = (cw - dw)/2, dy = (ch - dh)/2;
+  // ken burns drift
+  if (kenburns && panAmt > 0){
+    const t = performance.now()/1000;
+    const amp = 0.02 * panAmt;
+    const offX = Math.sin(t*0.12 + curArm*1.3 + curFrame) * amp * img.nw;
+    const offY = Math.cos(t*0.09 + curArm) * amp * img.nh;
+    dx -= offX * s; dy -= offY * s;
+  }
+  ctx.save();
+  if (mirrored){ ctx.translate(cw,0); ctx.scale(-1,1); dx = -dx - dw; }
+  ctx.drawImage(img.img, dx, dy, dw, dh);
+  ctx.restore();
+  // update captions
+  $('capArm').textContent = `${a.arm}`;
+  $('capMeta').textContent = `${f.name} · ${a.sub}`;
+  $('tag').textContent = `${a.sub.toUpperCase()} / ${a.arm.toUpperCase()}`;
+}
+
+// ---- load a frame ----
+function loadFrame(){
+  const f = currentFrame();
+  if (f.img) { draw(); return; }
+  const img = new Image();
+  img.onload = () => { f.img = {img, ok:true, nw:img.naturalWidth, nh:img.naturalHeight}; draw(); };
+  img.onerror = () => {
+    f.img = {img:null, ok:false, nw:0, nh:0};
+    // advance to next valid frame if this one missing
+    draw();
+  };
+  img.src = f.url;
+}
+
+// ---- navigation ----
+function goArm(i){
+  curArm = (i + arms.length) % arms.length;
+  curFrame = 0;
+  $('armSel').value = String(curArm);
+  $('armDesc').textContent = arms[curArm].desc;
+  updateArmButtons();
+  updateScrub();
+  loadFrame();
+  draw();
+}
+function goFrame(i){
+  const a = current();
+  curFrame = Math.max(0, Math.min(a.frames.length-1, i));
+  $('scrub').value = curFrame;
+  $('scrubOut').textContent = `${curFrame+1} / ${a.frames.length}`;
+  loadFrame();
+  draw();
+}
+function updateScrub(){
+  const a = current();
+  $('scrub').max = a.frames.length-1;
+  $('scrub').value = curFrame;
+  $('scrubOut').textContent = `${curFrame+1} / ${a.frames.length}`;
+}
+function updateArmButtons(){
+  const wrap = $('arms');
+  wrap.innerHTML = '';
+  arms.forEach((a,i)=>{
+    const b = document.createElement('button');
+    b.className = 'arm-btn';
+    b.setAttribute('aria-pressed', i===curArm);
+    b.innerHTML = `<span class="n">${a.sub}</span>${a.arm}`;
+    b.onclick = () => goArm(i);
+    wrap.appendChild(b);
+  });
+}
+function toggleMirror(){ mirrored = !mirrored; $('mirror').setAttribute('aria-pressed', mirrored); draw(); }
+function togglePlay(){
+  playing = !playing;
+  $('autoplay').setAttribute('aria-pressed', playing);
+  if (playing){ playTimer = setInterval(()=>{ goFrame((curFrame+1) % current().frames.length); }, 520); }
+  else clearInterval(playTimer);
+}
+
+// ---- init arm selector ----
+function initArms(){
+  const sel = $('armSel');
+  arms.forEach((a,i)=>{
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = `${a.sub} · ${a.arm}`;
+    sel.appendChild(o);
+  });
+  $('armDesc').textContent = arms[0].desc;
+  updateArmButtons();
+  updateScrub();
+  loadFrame();
+}
+
+// ---- events ----
+$('prev').onclick = () => goFrame(curFrame-1);
+$('next').onclick = () => goFrame(curFrame+1);
+$('scrub').oninput = e => goFrame(+e.target.value);
+$('mirror').onclick = toggleMirror;
+$('autoplay').onclick = togglePlay;
+$('armSel').onchange = e => goArm(+e.target.value);
+$('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
+$('pan').oninput = e => { panAmt = +e.target.value; $('panOut').textContent = panAmt.toFixed(1)+'×'; };
+$('kenburns').onchange = e => kenburns = e.target.checked;
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goFrame(curFrame+1);
+  else if (e.key === 'ArrowLeft') goFrame(curFrame-1);
+  else if (e.key === 'm' || e.key === 'M') toggleMirror();
+  else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+});
+
+// click stage toggles mirror (the natural chirality gesture)
+stage.addEventListener('click', () => toggleMirror());
+
+window.addEventListener('resize', resize);
+resize();
+initArms();
+
+// gentle continuous redraw for ken burns
+function loop(){ if (kenburns && panAmt>0) draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
