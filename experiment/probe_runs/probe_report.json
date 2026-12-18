@@ -1,0 +1,22 @@
+{
+  "ground_truth": "knot_pq23",
+  "results": {
+    "knot_phase_shift": {
+      "illum_iou": 1.0,
+      "shadow_iou": 1.0
+    },
+    "knot_mirror": {
+      "illum_iou": 0.9973946660690274,
+      "shadow_iou": 0.9953752155408705
+    },
+    "knot_modulate": {
+      "illum_iou": 1.0,
+      "shadow_iou": 1.0
+    }
+  },
+  "degenerate": [
+    "knot_phase_shift",
+    "knot_mirror",
+    "knot_modulate"
+  ]
+}

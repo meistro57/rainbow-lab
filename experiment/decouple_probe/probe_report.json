@@ -1,0 +1,13 @@
+{
+  "results": {
+    "object_space": {
+      "illum_iou": 0.9996072380418011,
+      "shadow_iou": 0.9991431531962378
+    },
+    "view_space": {
+      "illum_iou": 0.9988611713665944,
+      "shadow_iou": 0.9991772729074977
+    }
+  },
+  "illum_more_matched_viewspace": false
+}

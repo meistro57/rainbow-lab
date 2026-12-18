@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Blender / render caches
+*.blend1
+*.blend2
+
+# large generated artifacts we host in gallery/ instead
+# (raw render PNGs are kept; gallery/ holds downscaled previews)
+
+# logs
+*.log

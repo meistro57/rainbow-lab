@@ -1,0 +1,15 @@
+{
+  "shadow_iou_per_frame": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "shadow_mean": 1.0,
+  "shadow_min": 1.0,
+  "chiral_occlusion_discriminates": false
+}

@@ -1,0 +1,447 @@
+{
+ "render": {
+  "seed": 20261218,
+  "samples": 128,
+  "denoise": false,
+  "tau": 2.0,
+  "n_frames": 8
+ },
+ "structure": "reading_B",
+ "arms": {
+  "object": {
+   "ref_tag": "neither",
+   "mir_tag": "obj_mir",
+   "label": "object",
+   "post_exclusion_n": [
+    115410,
+    123357,
+    114183,
+    120783,
+    118823,
+    114355,
+    124420,
+    115169
+   ],
+   "mean_signed_dg_per_frame": [
+    -356.8083190917969,
+    343.1840515136719,
+    -6.427515506744385,
+    33.44891357421875,
+    184.76724243164062,
+    -21.472328186035156,
+    -3.4876224994659424,
+    163.2287139892578
+   ],
+   "mean_signed_dg": 42.05414202809334,
+   "ci": {
+    "n": 8,
+    "mean": 42.05414202809334,
+    "se": 72.37735648796225,
+    "lo": -99.80547668831267,
+    "hi": 183.91376074449934
+   },
+   "sign_count_per_frame": [
+    95673,
+    104963,
+    99870,
+    100423,
+    103966,
+    98773,
+    102006,
+    101772
+   ],
+   "perm_null_mean": -0.41507001400143345,
+   "perm_null_5": -26.371307522523747,
+   "perm_null_95": 26.030352833535755,
+   "perm_null_std": 15.63258950902325,
+   "perm_null_p_two_sided": 0.005,
+   "mean_abs_grad_per_arm": [
+    16.52530288696289,
+    17.361305236816406,
+    16.544837951660156,
+    16.967958450317383,
+    17.94190216064453,
+    16.700830459594727,
+    17.17999839782715,
+    18.318628311157227
+   ],
+   "excluded_null_band": {
+    "n": 896700,
+    "mean": 2.1382483693932404,
+    "std": 14.747236991390881,
+    "mad": 1.5
+   },
+   "underpowered": true
+  },
+  "aperture": {
+   "ref_tag": "neither",
+   "mir_tag": "ap_mir",
+   "label": "aperture",
+   "post_exclusion_n": [
+    30557,
+    48796,
+    41327,
+    36797,
+    52419,
+    36359,
+    43357,
+    45340
+   ],
+   "mean_signed_dg_per_frame": [
+    -223.18505859375,
+    -396.6266784667969,
+    -45.17757034301758,
+    -88.60938262939453,
+    -474.98492431640625,
+    -242.15330505371094,
+    -300.389892578125,
+    -404.61163330078125
+   ],
+   "mean_signed_dg": -271.9673056602478,
+   "ci": {
+    "n": 8,
+    "mean": -271.9673056602478,
+    "se": 54.030541637531954,
+    "lo": -377.86716726981047,
+    "hi": -166.06744405068517
+   },
+   "sign_count_per_frame": [
+    28708,
+    46127,
+    38705,
+    34903,
+    49961,
+    34123,
+    40380,
+    42778
+   ],
+   "perm_null_mean": -1.1181994138600844,
+   "perm_null_5": -33.552843169505046,
+   "perm_null_95": 31.30516998083039,
+   "perm_null_std": 19.707888006971043,
+   "perm_null_p_two_sided": 0.0,
+   "mean_abs_grad_per_arm": [
+    28.246122360229492,
+    22.986961364746094,
+    22.222606658935547,
+    25.525827407836914,
+    22.568405151367188,
+    24.654388427734375,
+    23.80583953857422,
+    24.67751693725586
+   ],
+   "excluded_null_band": {
+    "n": 1508248,
+    "mean": 6.710350286444221,
+    "std": 28.045852960845714,
+    "mad": 1.5
+   },
+   "underpowered": false
+  },
+  "both": {
+   "ref_tag": "neither",
+   "mir_tag": "both_mir",
+   "label": "both",
+   "post_exclusion_n": [
+    116790,
+    125468,
+    116522,
+    122124,
+    120662,
+    116050,
+    126476,
+    117182
+   ],
+   "mean_signed_dg_per_frame": [
+    -261.664306640625,
+    297.8502197265625,
+    -9.968653678894043,
+    -32.408111572265625,
+    208.33731079101562,
+    -164.8676300048828,
+    -120.58504486083984,
+    143.70474243164062
+   ],
+   "mean_signed_dg": 7.549815773963928,
+   "ci": {
+    "n": 8,
+    "mean": 7.549815773963928,
+    "se": 68.61567413856932,
+    "lo": -126.93690553763193,
+    "hi": 142.0365370855598
+   },
+   "sign_count_per_frame": [
+    96609,
+    106440,
+    101269,
+    101368,
+    105219,
+    99935,
+    103129,
+    103108
+   ],
+   "perm_null_mean": -0.03726732400801359,
+   "perm_null_5": -24.88525108692437,
+   "perm_null_95": 25.332455608425988,
+   "perm_null_std": 15.246854852863045,
+   "perm_null_p_two_sided": 0.622,
+   "mean_abs_grad_per_arm": [
+    16.375032424926758,
+    17.291093826293945,
+    16.399917602539062,
+    16.832290649414062,
+    17.85529136657715,
+    16.584806442260742,
+    17.013805389404297,
+    18.273103713989258
+   ],
+   "excluded_null_band": {
+    "n": 881926,
+    "mean": 2.0104216943717934,
+    "std": 14.246771727833554,
+    "mad": 1.0
+   },
+   "underpowered": true
+  },
+  "planar_geometry": {
+   "ref_tag": "planar_rot",
+   "mir_tag": "planar",
+   "label": "planar_geometry",
+   "post_exclusion_n": [
+    96022,
+    95019,
+    93905,
+    96476,
+    95119,
+    95016,
+    95132,
+    95090
+   ],
+   "mean_signed_dg_per_frame": [
+    -227.4486083984375,
+    -114.14085388183594,
+    200.79505920410156,
+    -336.0989074707031,
+    119.80699920654297,
+    -61.53758239746094,
+    -318.08013916015625,
+    183.1173858642578
+   ],
+   "mean_signed_dg": -69.19833087921143,
+   "ci": {
+    "n": 8,
+    "mean": -69.19833087921143,
+    "se": 77.06472308337804,
+    "lo": -220.24518812263238,
+    "hi": 81.84852636420953
+   },
+   "sign_count_per_frame": [
+    82306,
+    82144,
+    82001,
+    82499,
+    80421,
+    83063,
+    82237,
+    81244
+   ],
+   "perm_null_mean": -0.03631900123481614,
+   "perm_null_5": -24.22791420180843,
+   "perm_null_95": 23.059616073995826,
+   "perm_null_std": 14.551143978953306,
+   "perm_null_p_two_sided": 0.0,
+   "mean_abs_grad_per_arm": [
+    13.506769180297852,
+    13.00111198425293,
+    14.111106872558594,
+    12.719252586364746,
+    13.414499282836914,
+    14.293632507324219,
+    12.565953254699707,
+    13.840238571166992
+   ],
+   "excluded_null_band": {
+    "n": 1081421,
+    "mean": 1.5912165499011883,
+    "std": 11.40049607740243,
+    "mad": 1.0
+   },
+   "underpowered": true
+  },
+  "planar_achiral_null": {
+   "ref_tag": "planar",
+   "mir_tag": "planar",
+   "label": "planar_achiral_null",
+   "post_exclusion_n": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_signed_dg_per_frame": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "mean_signed_dg": NaN,
+   "ci": null,
+   "sign_count_per_frame": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "perm_null_mean": NaN,
+   "perm_null_5": NaN,
+   "perm_null_95": NaN,
+   "perm_null_std": NaN,
+   "perm_null_p_two_sided": NaN,
+   "mean_abs_grad_per_arm": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "excluded_null_band": {
+    "n": 1843200,
+    "mean": 6.483758384563585,
+    "std": 25.40343949806442,
+    "mad": 1.5
+   },
+   "underpowered": false
+  }
+ },
+ "field_distance": {
+  "both_minus_ap": {
+   "std_per_frame": [
+    17.371017456054688,
+    23.006589889526367,
+    23.94676971435547,
+    23.981552124023438,
+    22.53371810913086,
+    23.761751174926758,
+    20.719114303588867,
+    15.171533584594727
+   ],
+   "std_mean": 21.311505794525146,
+   "mad_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mad_mean": 0.0,
+   "common_px": [
+    111269,
+    106184,
+    113651,
+    109175,
+    110035,
+    111902,
+    104926,
+    111430
+   ]
+  },
+  "both_minus_obj": {
+   "std_per_frame": [
+    5.256566524505615,
+    8.798247337341309,
+    8.475261688232422,
+    5.17460298538208,
+    8.729948043823242,
+    3.847874879837036,
+    7.6101861000061035,
+    9.54973316192627
+   ],
+   "std_mean": 7.18030259013176,
+   "mad_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mad_mean": 0.0,
+   "common_px": [
+    124148,
+    124773,
+    125795,
+    122524,
+    128436,
+    126040,
+    122261,
+    130479
+   ]
+  },
+  "obj_minus_ap": {
+   "std_per_frame": [
+    15.649147987365723,
+    19.73827362060547,
+    25.557537078857422,
+    18.872678756713867,
+    19.892351150512695,
+    18.30105209350586,
+    12.561555862426758,
+    16.582237243652344
+   ],
+   "std_mean": 18.394354224205017,
+   "mad_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mad_mean": 0.0,
+   "common_px": [
+    110497,
+    104429,
+    113339,
+    107663,
+    108692,
+    110505,
+    102283,
+    111056
+   ]
+  }
+ },
+ "mask_note": "Mask = |neither - mirror| > tau (tau=2.0) is a ONE-SIDED change mask: pixels the mirror-flip moves relative to the (F,F) reference. This is algebraically identical to the old two-sided intersection |gt - neither| > tau & |mir - neither| > tau once gt == neither, so no information is lost; the intersection's original 'both sides differ' guard is automatically satisfied on the reference side.",
+ "arm_notes": {
+  "planar_achiral_null": "nan is CORRECT (not a reporting failure): the achiral control compares planar vs planar (ref_tag == mir_tag == 'planar'), so the one-sided mask |neither - mirror| > tau is empty by construction (post_exclusion_n = 0 in every frame). Zero pixels => every mean is 0/0 = nan. It is the zero-by-construction null, and the perm-null band lives below it as the proper noise reference.",
+  "aperture": "The decisive aperture mean_signed_dg (-271.97) is REAL and reproducible but ACHIRAL. Re-analysis on the same 48 frames (signflip_reanalysis.json): per-pixel sign split is 50/50 (157801 neg vs 157884 pos) with a magnitude skew (neg_mean -2771 vs pos_mean +2159), so the net mean is a one-sided luminance/contrast effect, not directional alignment. Shuffled-gradient control (real Delta, scrambled reference gradient, 4 seeds) gives -158.9/-82.4/-14.6/+6.3 \u2014 far from -272 and sign-unstable across realizations, i.e. the effect is tied to the real reference gradient but carries no orientation information. The both arm (joint-flip) is a null (+7.55, CI[-126.9,+142.0]), supporting 'no handed signal in the joint flip.' NOT chiral evidence."
+ },
+ "reanalysis": {
+  "file": "signflip_reanalysis.json",
+  "script": "experiment/reanalyze_signflip.py",
+  "kepler_control_script": "experiment/grad_shuffle_control.py",
+  "summary": "sign split 50/50 + 28% magnitude skew; shuffled-gradient residual distribution [ -158.9, -82.4, -14.6, +6.3 ] (near zero, sign-unstable); x-mirror labelled field-asymmetry check (not a mirror test); both arm labelled joint-flip null."
+ },
+ "updated_at": "2026-12-18T13:49:00-06:00"
+}

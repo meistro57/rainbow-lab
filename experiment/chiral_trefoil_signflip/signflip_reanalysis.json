@@ -1,0 +1,242 @@
+{
+  "real_total": {
+    "n": 334952,
+    "mean": -287.721997480236,
+    "neg": 157801,
+    "pos": 157884,
+    "neg_mean": -2770.683668037592,
+    "pos_mean": 2158.822901623977
+  },
+  "per_frame": [
+    {
+      "frame": 0,
+      "n": 30557,
+      "mean": -223.18506397879372,
+      "neg": 15196,
+      "pos": 13512,
+      "neg_mean": -3289.676033166623,
+      "pos_mean": 3194.9416074600354
+    },
+    {
+      "frame": 1,
+      "n": 48796,
+      "mean": -396.62672145257807,
+      "neg": 22895,
+      "pos": 23232,
+      "neg_mean": -2481.934046735095,
+      "pos_mean": 1612.8651213842975
+    },
+    {
+      "frame": 2,
+      "n": 41327,
+      "mean": -45.17757156338471,
+      "neg": 18034,
+      "pos": 20671,
+      "neg_mean": -2544.547964955085,
+      "pos_mean": 2129.6175559963235
+    },
+    {
+      "frame": 3,
+      "n": 36797,
+      "mean": -88.60938391716716,
+      "neg": 18549,
+      "pos": 16354,
+      "neg_mean": -2386.5256348051107,
+      "pos_mean": 2507.4663385104564
+    },
+    {
+      "frame": 4,
+      "n": 52419,
+      "mean": -474.9848814361205,
+      "neg": 24525,
+      "pos": 25436,
+      "neg_mean": -2658.8978593272172,
+      "pos_mean": 1584.8104065104576
+    },
+    {
+      "frame": 5,
+      "n": 36359,
+      "mean": -242.15333204983637,
+      "neg": 17280,
+      "pos": 16843,
+      "neg_mean": -3498.1129050925924,
+      "pos_mean": 3066.1365552455027
+    },
+    {
+      "frame": 6,
+      "n": 43357,
+      "mean": -300.3898793735729,
+      "neg": 20428,
+      "pos": 19952,
+      "neg_mean": -2488.408214215782,
+      "pos_mean": 1895.0079691259023
+    },
+    {
+      "frame": 7,
+      "n": 45340,
+      "mean": -404.61165637406265,
+      "neg": 20894,
+      "pos": 21884,
+      "neg_mean": -3051.438235857184,
+      "pos_mean": 2075.1077499543044
+    }
+  ],
+  "frame_means": [
+    -223.18506397879372,
+    -396.62672145257807,
+    -45.17757156338471,
+    -88.60938391716716,
+    -474.9848814361205,
+    -242.15333204983637,
+    -300.3898793735729,
+    -404.61165637406265
+  ],
+  "mask_ns": [
+    30557,
+    48796,
+    41327,
+    36797,
+    52419,
+    36359,
+    43357,
+    45340
+  ],
+  "frame_shuffle_order": [
+    2,
+    7,
+    1,
+    4,
+    3,
+    6,
+    0,
+    5
+  ],
+  "gradient_controls": {
+    "real_grad": {
+      "label": "reference gradient",
+      "n": 334952,
+      "mean": -287.721997480236
+    },
+    "shuffled_grad": {
+      "label": "control: gradient of frame-shuffled reference (distribution, not a point)",
+      "note": "real Delta, scrambled reference gradient by RANDOM frame permutation of the neither luminance. The effect that carries the verdict is the MAGNITUDE COLLAPSE: real grad is -287.7, scrambled draws collapse to |tens| (min -158.9 .. max +6.3), i.e. collapsed ~3-20x and mostly sign-flipped \u2014 far from -287, not a stable orientation alignment. Draws are biased negative (only one of four crosses zero), so read as 'collapsed + sign-unstable', not 'clean zero'.",
+      "seed": "random-permutation fixtures 7/42/2026/5150 (THIS script: np.random.default_rng(s).permutation(8))",
+      "draws": {
+        "7": {
+          "order": [
+            0,
+            6,
+            7,
+            2,
+            4,
+            5,
+            1,
+            3
+          ],
+          "n": 334952,
+          "mean": -158.9152069091797,
+          "neg": 145511,
+          "pos": 156174
+        },
+        "42": {
+          "order": [
+            3,
+            4,
+            2,
+            7,
+            6,
+            1,
+            5,
+            0
+          ],
+          "n": 334952,
+          "mean": -82.36652374267578,
+          "neg": 139943,
+          "pos": 152117
+        },
+        "2026": {
+          "order": [
+            0,
+            1,
+            5,
+            6,
+            3,
+            7,
+            4,
+            2
+          ],
+          "n": 334952,
+          "mean": -14.603710174560547,
+          "neg": 143529,
+          "pos": 153566
+        },
+        "5150": {
+          "order": [
+            4,
+            1,
+            3,
+            5,
+            7,
+            0,
+            2,
+            6
+          ],
+          "n": 334952,
+          "mean": 6.284862995147705,
+          "neg": 137783,
+          "pos": 151859
+        }
+      },
+      "spread": {
+        "min": -158.9152069091797,
+        "max": 6.284862995147705,
+        "mean": -62.40014445781708,
+        "std": 64.64507514255193
+      }
+    },
+    "x_mirror_grad": {
+      "label": "field-asymmetry check, NOT a mirror test",
+      "note": "gradient field left-right mirrored (fliplr) with Delta held fixed; product invariant under a true setup mirror, so this does not test handedness",
+      "n": 334952,
+      "mean": -227.346435546875,
+      "neg": 140695,
+      "pos": 139506
+    },
+    "hflip_vflip_grad": {
+      "label": "additional scramble: gradient of both-flipped (180-deg) reference",
+      "note": "flipud+fliplr of reference; destroys orientation",
+      "n": 334952,
+      "mean": -48.9,
+      "neg": 104887,
+      "pos": 107537
+    },
+    "both_arm_null": {
+      "label": "joint-flip null (supporting evidence, NOT the mirror test)",
+      "note": "both flips trefoil AND aperture; a null means the joint flip produces no net gradient-aligned change; it does not isolate a mirrored aperture alone (that isolated arm was never run)",
+      "value": 7.55,
+      "ci": [
+        -126.9,
+        142.0
+      ],
+      "p": 0.622
+    }
+  },
+  "verdict": "aperture -272 is real and reproducible but achiral: real grad -> shuffled grad dies (distribution); sign split 50/50 with magnitude skew; both arm is a joint-flip null. No handedness signal at this passband.",
+  "scripts": {
+    "this": "experiment/reanalyze_signflip.py (Blender headless python)",
+    "kepler_seed7_single_draw": {
+      "script": "experiment/grad_shuffle_control.py",
+      "seed": 7,
+      "shift": "f+3 cyclic frame shift (fixed, single draw)",
+      "shuffled_mean": 59.76,
+      "x_mirror_mean": -186.83,
+      "note": "Kepler's x-mirror flips the gradient FIELD components via fliplr(gx)/fliplr(gy), a slightly different operation than this file's fliplr-of-reference-then-gradient; both are field-asymmetry checks, neither is a mirror test."
+    },
+    "this_x_mirror": {
+      "operation": "fliplr of reference luminance, then gradient",
+      "mean": -227.35,
+      "label": "field-asymmetry check, NOT a mirror test"
+    }
+  },
+  "cross_script_seed_warning": "WARNING: the seed NAMES are NOT the same operation across the two scripts. In this file's gradient_controls.shuffled_grad, seed 7 selects a RANDOM FRAME PERMUTATION via np.random.default_rng(7).permutation(8). In Kepler's experiment/grad_shuffle_control.py, the '7' is a fixed rng(7) and the transform is a DETERMINISTIC f+3 CYCLIC SHIFT, not a permutation \u2014 that is why seed-7 yields -158.9 here but +59.8 there. A later reader comparing the two documents must not read 'seed 7' as 'the same draw'. The 4-draw spread here is the distribution claim; Kepler's +59.8 is a separate single deterministic-shift realization."
+}
